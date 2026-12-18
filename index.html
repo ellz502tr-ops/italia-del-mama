@@ -1,0 +1,683 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم إيطاليا ديل ماما | Restaurant Italia del Mama - طنجة</title>
+    <!-- تحميل خطوط Google Fonts: Cairo للعربية، و Playfair Display و Poppins للإيطالية/الإنجليزية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#0f1110',
+                        oliveDark: '#141c16',
+                        oliveCard: '#19221b',
+                        tuscanRed: '#b83b2b',
+                        warmGold: '#d9a74a',
+                        goldLight: '#f0cf85',
+                        cream: '#f7f4ed',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f1110;
+            color: #f7f4ed;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* خلفية إيطالية دافئة بتدرجات خفيفة */
+        .italian-bg {
+            background-image:
+                radial-gradient(circle at 85% 15%, rgba(184, 59, 43, 0.12), transparent 45%),
+                radial-gradient(circle at 15% 45%, rgba(217, 167, 74, 0.08), transparent 50%),
+                radial-gradient(circle at 75% 85%, rgba(20, 28, 22, 0.9), #0f1110 70%);
+        }
+
+        /* بطاقات زجاجية بلمسة زيتونية وذهبية */
+        .trattoria-card {
+            background: rgba(20, 28, 22, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(217, 167, 74, 0.22);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .trattoria-card:hover {
+            border-color: rgba(217, 167, 74, 0.55);
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.65);
+        }
+
+        /* تدرج ذهبي دافئ للعناوين */
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #f7f4ed 0%, #f0cf85 45%, #d9a74a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* شريط الألوان الإيطالي الرفيع */
+        .italian-ribbon {
+            height: 3px;
+            background: linear-gradient(to left, #2e6f40 33.3%, #f7f4ed 33.3% 66.6%, #b83b2b 66.6%);
+        }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1110;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27332a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d9a74a;
+        }
+    </style>
+</head>
+<body class="italian-bg selection:bg-warmGold selection:text-charcoal">
+
+    <!-- 1. شريط التنقل العلوي الثابت -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-charcoal/90 backdrop-blur-md border-b border-warmGold/20">
+        <div class="italian-ribbon w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار والأيقونة الإيطالية -->                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-oliveDark border border-warmGold/45 flex items-center justify-center group-hover:border-tuscanRed transition shadow-md">
+                        <!-- أيقونة إيطالية تجمع بين ورقة الريحان والطبق الإيطالي -->
+                        <svg class="w-6 h-6 text-warmGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M12 3C7.5 3 4 6.5 4 11C4 15.5 7.5 19 12 19C16.5 19 20 15.5 20 11" stroke-linecap="round"/>
+                            <path d="M12 19V22M8 22H16" stroke-linecap="round"/>
+                            <path d="M14 4C17.5 4 20 6.5 20 10C16.5 10 14 7.5 14 4Z" fill="#b83b2b" stroke="#d9a74a" stroke-width="1.4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-extrabold text-cream leading-none">إيطاليا ديل ماما</span>
+                        <span class="block text-[11px] font-playfair tracking-[0.16em] text-warmGold uppercase mt-1">RESTAURANT ITALIA DEL MAMA</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-cream/85">
+                    <a href="#menu" class="hover:text-warmGold transition">قائمة الطعام</a>
+                    <a href="#reservation" class="hover:text-warmGold transition">حجز طاولة</a>
+                    <a href="#location" class="hover:text-warmGold transition">الموقع وأوقات العمل</a>
+                </nav>
+
+                <!-- أزرار السلة والحجز -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button id="openCartBtn" aria-label="سلة الاختيارات" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-oliveDark border border-warmGold/35 text-goldLight hover:border-warmGold text-xs sm:text-sm font-bold transition">
+                        <span>اختياراتي</span>
+                        <span id="cartCount" class="px-2 py-0.5 rounded-full bg-tuscanRed text-white text-xs font-poppins">0</span>
+                    </button>
+
+                    <a href="#reservation" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-l from-warmGold to-amber-500 text-charcoal font-extrabold text-xs sm:text-sm shadow-lg shadow-warmGold/20 hover:brightness-110 transition">
+                        احجز الآن
+                    </a>
+
+                    <button id="mobileMenuBtn" aria-label="القائمة" class="md:hidden p-2 rounded-xl border border-warmGold/25 text-cream hover:bg-oliveDark">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>        <!-- قائمة الهواتف المنسدلة -->
+        <div id="mobileMenu" class="hidden md:hidden bg-oliveDark/95 backdrop-blur-xl border-b border-warmGold/20 px-4 pt-2 pb-5 space-y-2">
+            <a href="#menu" class="block py-2.5 px-3 rounded-xl hover:bg-charcoal text-cream font-semibold">قائمة الطعام</a>
+            <a href="#reservation" class="block py-2.5 px-3 rounded-xl hover:bg-charcoal text-cream font-semibold">حجز طاولة</a>
+            <a href="#location" class="block py-2.5 px-3 rounded-xl hover:bg-charcoal text-cream font-semibold">الموقع وأوقات العمل</a>
+        </div>
+    </header>
+
+    <!-- 2. القسم الرئيسي (Hero Section) -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="trattoria-card rounded-3xl p-7 sm:p-12 lg:p-16 text-center max-w-4xl mx-auto relative overflow-hidden">
+                <!-- لمسة زخرفية علوية -->
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-l from-transparent via-warmGold/60 to-transparent"></div>
+
+                <!-- شارة التقييم الحقيقي 4.8 من 702 تقييم -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-full bg-charcoal/90 border border-warmGold/35 text-xs sm:text-sm mb-6">
+                    <span class="text-warmGold font-extrabold">★ 4.8 / 5</span>
+                    <span class="text-cream/40">•</span>
+                    <span class="text-cream/90 font-semibold">بناءً على 702 تقييم على خرائط جوجل</span>
+                </div>
+
+                <p class="font-playfair tracking-[0.22em] text-warmGold text-xs sm:text-sm uppercase mb-3">
+                    AUTENTICA CUCINA ITALIANA • TANGER
+                </p>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight gold-text-gradient mb-6">
+                    دفء المطبخ الإيطالي الأصيل بلمسة "ماما" في قلب طنجة
+                </h1>
+
+                <p class="text-cream/75 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-9">
+                    من البيتزا الإيطالية المخبوزة بعناية إلى أطباق الباستا الطازجة والريزوتو الغني؛ نأخذك في تجربة ضيافة إيطالية دافئة تمتد من الظهيرة وحتى ساعات متأخرة من الليل.
+                </p>
+
+                <!-- أزرار الدعوة لاتخاذ إجراء -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+                    <a href="#reservation" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-tuscanRed to-red-700 text-white font-extrabold text-base shadow-xl shadow-tuscanRed/25 hover:brightness-110 transition">
+                        احجز طاولتك الآن
+                    </a>
+                    <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-charcoal/90 border border-warmGold/45 text-goldLight font-bold text-base hover:bg-warmGold/10 transition">
+                        استكشف القائمة الإيطالية
+                    </a>
+                </div>
+
+                <!-- معلومات سريعة -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-7 border-t border-warmGold/15 text-sm">
+                    <div class="bg-charcoal/70 rounded-2xl p-3.5 border border-cream/5">
+                        <span class="block text-warmGold font-bold mb-1">📍 العنوان</span>
+                        <span class="text-cream/85 text-xs sm:text-sm font-poppins" dir="ltr">Q54C+2W5, Rue 3, Tanger 90060</span>
+                    </div>
+                    <div class="bg-charcoal/70 rounded-2xl p-3.5 border border-cream/5">
+                        <span class="block text-warmGold font-bold mb-1">🕛 ساعات العمل</span>
+                        <span class="text-cream/85 text-xs sm:text-sm">يوميًا: <span class="font-poppins" dir="ltr">12:00 PM – 2:00 AM</span></span>
+                    </div>
+                    <div class="bg-charcoal/70 rounded-2xl p-3.5 border border-cream/5">
+                        <span class="block text-warmGold font-bold mb-1">📞 الهاتف والواتساب</span>
+                        <a href="tel:+212691587995" class="text-cream/90 hover:text-warmGold font-poppins font-semibold text-sm" dir="ltr">06 91 58 79 95</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>    <!-- 3. قائمة الطعام الإيطالية التفاعلية -->
+    <section id="menu" class="py-20 border-t border-warmGold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+                <span class="text-tuscanRed font-extrabold text-sm tracking-wider">LA NOSTRA CARTA</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-cream">قائمة الطعام الإيطالية</h2>
+                <p class="text-cream/70 text-sm sm:text-base">
+                    اختر أطباقك المفضلة وأضفها إلى سلة الاختيارات لإرسالها مباشرة عبر واتساب أو الاستفسار عنها.
+                </p>
+            </div>
+
+            <!-- أزرار تصفية الفئات -->
+            <div id="filterTabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
+                <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-extrabold bg-warmGold text-charcoal transition">
+                    الكل
+                </button>
+                <button data-filter="pizza" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-oliveDark border border-warmGold/25 text-cream hover:border-warmGold transition">
+                    بيتزا على الحطب
+                </button>
+                <button data-filter="pasta" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-oliveDark border border-warmGold/25 text-cream hover:border-warmGold transition">
+                    باستا وريزوتو
+                </button>
+                <button data-filter="antipasti" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-oliveDark border border-warmGold/25 text-cream hover:border-warmGold transition">
+                    مقبلات إيطالية
+                </button>
+                <button data-filter="dolci" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-oliveDark border border-warmGold/25 text-cream hover:border-warmGold transition">
+                    حلويات ومشروبات
+                </button>
+            </div>
+
+            <!-- شبكة عرض الأطباق -->
+            <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 5. قسم الحجز ومعلومات التواصل -->
+    <section id="reservation" class="py-20 bg-oliveDark/50 border-t border-warmGold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                <span class="text-warmGold font-bold text-sm">ننتظركم بكل حب</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-cream">حجز طاولة ومعلومات الوصول</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- نموذج حجز طاولة عبر واتساب -->
+                <div class="lg:col-span-7 trattoria-card rounded-3xl p-6 sm:p-9">
+                    <h3 class="text-2xl font-extrabold text-goldLight mb-2">احجز طاولتك في إيطاليا ديل ماما</h3>
+                    <p class="text-cream/70 text-sm mb-6">
+                        املأ البيانات التالية لتجهيز رسالة الحجز وإرسالها فورًا عبر واتساب إلى المطعم.
+                    </p>
+
+                    <form id="bookingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="guestName" class="block text-sm font-bold text-cream/90 mb-2">الاسم الكامل *</label>
+                            <input type="text" id="guestName" required placeholder="مثال: أمين التازي"
+                                class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-warmGold/25 text-cream placeholder-cream/35 focus:outline-none focus:border-warmGold">
+                        </div>
+
+                        <div>
+                            <label for="guestCount" class="block text-sm font-bold text-cream/90 mb-2">عدد الأشخاص *</label>
+                            <select id="guestCount"
+                                class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-warmGold/25 text-cream focus:outline-none focus:border-warmGold">
+                                <option value="شخص واحد">شخص واحد (1)</option>
+                                <option value="شخصان" selected>شخصان (2)</option>
+                                <option value="3 أشخاص">3 أشخاص</option><option value="4 أشخاص">4 أشخاص (طاولة عائلية)</option>
+                                <option value="5 - 6 أشخاص">5 - 6 أشخاص</option>
+                                <option value="مجموعة (+7 أشخاص)">مجموعة (+7 أشخاص)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="bookingDate" class="block text-sm font-bold text-cream/90 mb-2">تاريخ الزيارة *</label>
+                            <input type="date" id="bookingDate" required
+                                class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-warmGold/25 text-cream focus:outline-none focus:border-warmGold">
+                        </div>
+
+                        <div>
+                            <label for="bookingTime" class="block text-sm font-bold text-cream/90 mb-2">وقت الحضور (12:00 ظ – 2:00 ص) *</label>
+                            <select id="bookingTime"
+                                class="w-full px-4 py-3.5 rounded-xl bg-charcoal border border-warmGold/25 text-cream focus:outline-none focus:border-warmGold">
+                                <option value="12:30 ظهرًا">12:30 ظهرًا (غداء)</option>
+                                <option value="02:00 بعد الظهر">02:00 بعد الظهر (غداء)</option>
+                                <option value="04:30 مساءً">04:30 مساءً</option>
+                                <option value="07:30 مساءً">07:30 مساءً (عشاء)</option>
+                                <option value="09:00 مساءً" selected>09:00 مساءً (عشاء)</option>
+                                <option value="10:30 مساءً">10:30 مساءً</option>
+                                <option value="12:00 منتصف الليل">12:00 منتصف الليل</option>
+                                <option value="01:00 بعد منتصف الليل">01:00 بعد منتصف الليل</option>
+                            </select>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label for="bookingNotes" class="block text-sm font-bold text-cream/90 mb-2">ملاحظات إضافية (اختياري)</label>
+                            <textarea id="bookingNotes" rows="2" placeholder="احتفال خاص، جلسة هادئة، تفضيلات غذائية..."
+                                class="w-full px-4 py-3 rounded-xl bg-charcoal border border-warmGold/25 text-cream placeholder-cream/35 focus:outline-none focus:border-warmGold"></textarea>
+                        </div>
+
+                        <div class="sm:col-span-2 pt-1">
+                            <button type="submit"
+                                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-emerald-600 to-emerald-500 hover:brightness-110 text-white font-extrabold text-base shadow-lg shadow-emerald-950/50 transition">
+                                إرسال طلب الحجز عبر واتساب
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- بطاقة العنوان وساعات العمل -->
+                <div id="location" class="lg:col-span-5 trattoria-card rounded-3xl p-6 sm:p-9 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-goldLight mb-1">العنوان وساعات العمل</h3>
+                            <p class="text-xs text-cream/65 font-playfair">Restaurant Italia del Mama • Tangier</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-2xl bg-charcoal/85 border border-warmGold/20">
+                                <span class="block text-xs text-warmGold font-bold mb-1">📍 الموقع في طنجة</span>
+                                <p class="text-cream font-poppins text-sm sm:text-base font-medium" dir="ltr">Q54C+2W5, Rue 3, Tanger 90060</p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-charcoal/85 border border-warmGold/20">
+                                <span class="block text-xs text-warmGold font-bold mb-1">🕛 ساعات العمل الرسمية</span>
+                                <p class="text-cream text-sm font-bold">يوميًا من الاثنين إلى الأحد</p>
+                                <p class="text-goldLight text-sm font-semibold mt-0.5">12:00 ظهرًا – 2:00 بعد منتصف الليل</p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-charcoal/85 border border-warmGold/20 flex items-center justify-between">
+                                <div>
+                                    <span class="block text-xs text-warmGold font-bold mb-0.5">📞 الهاتف والواتساب</span>
+                                    <span class="text-cream font-poppins font-bold text-base" dir="ltr">06 91 58 79 95</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-tuscanRed/20 text-tuscanRed text-xs font-extrabold">★ 4.8 (702)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <a href="https://maps.app.goo.gl/Y3G1Cm3pAaiPD6xq8" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-tuscanRed to-red-700 text-white font-extrabold text-sm shadow-lg hover:brightness-110 transition">
+                            <span>فتح الموقع في خرائط جوجل</span>
+                            <span>↗</span>
+                        </a>
+                        <a href="tel:+212691587995"
+                            class="flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl bg-charcoal border border-warmGold/45 text-goldLight font-bold text-sm hover:bg-warmGold/10 transition">
+                            <span>اتصال هاتفي مباشر</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. التذييل البسيط -->
+    <footer class="bg-charcoal border-t border-warmGold/15 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+            <p class="text-sm font-bold text-cream">
+                © 2026 مطعم إيطاليا ديل ماما (<span class="font-playfair text-warmGold">Restaurant Italia del Mama</span>) — طنجة، المغرب. جميع الحقوق محفوظة.            </p>
+            <p class="text-xs text-cream/55 font-poppins" dir="ltr">
+                Q54C+2W5, Rue 3, Tanger 90060 • Tel: 06 91 58 79 95
+            </p>
+        </div>
+    </footer>
+
+    <!-- 4. النافذة المنبثقة لسلة الاختيارات (Modal) -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="trattoria-card rounded-3xl max-w-md w-full p-6 sm:p-7 border-warmGold/50 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-warmGold/20 pb-3.5">
+                <div>
+                    <h4 class="text-xl font-extrabold text-goldLight">سلة الاختيارات</h4>
+                    <p class="text-xs text-cream/60">أطباقك المختارة من إيطاليا ديل ماما</p>
+                </div>
+                <button id="closeCartBtn" aria-label="إغلاق" class="w-9 h-9 rounded-full bg-charcoal text-cream/75 hover:text-tuscanRed flex items-center justify-center text-lg font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="max-h-72 overflow-y-auto space-y-2.5 pr-1"></div>
+
+            <div id="cartTotalBox" class="hidden pt-3 border-t border-warmGold/20 flex items-center justify-between text-sm">
+                <span class="text-cream/80 font-semibold">المجموع التقديري:</span>
+                <span id="cartTotalAmount" class="text-lg font-extrabold text-warmGold">0 درهم</span>
+            </div>
+
+            <div class="pt-1 flex flex-col gap-2.5">
+                <button id="sendCartWhatsappBtn" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition">
+                    إرسال الاختيارات عبر واتساب إلى المطعم
+                </button>
+                <button id="clearCartBtn" class="w-full py-2.5 px-4 rounded-xl bg-charcoal/80 text-cream/65 hover:text-tuscanRed text-xs font-semibold transition">
+                    إفراغ السلة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار عائم أنيق (بديل alert) -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-oliveDark border border-warmGold text-cream text-xs sm:text-sm font-bold shadow-2xl">
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "212691587995";
+
+        // قائمة الطعام الإيطالية
+        const menuItems = [
+            {
+                id: 1,
+                name: "بيتزا مارغريتا نابوليتانا",
+                itName: "Pizza Margherita Napoletana",
+                category: "pizza",
+                catLabel: "بيتزا على الحطب",
+                price: 65,
+                desc: "عجينة إيطالية مخمرة ببطء مع صلصة طماطم سان مارزانو، جبن الموزاريلا الطازج، أوراق الريحان وزيت الزيتون البكر."
+            },
+            {
+                id: 2,
+                name: "بيتزا كواترو فورماجي (4 أجبان)",
+                itName: "Pizza Quattro Formaggi",
+                category: "pizza",
+                catLabel: "بيتزا على الحطب",
+                price: 85,
+                desc: "مزيج غني من جبن الموزاريلا، الغورغونزولا، البارميزان المعتق وجبن البروفولوني المخبوزة على الحطب."
+            },
+            {
+                id: 3,
+                name: "بيتزا فروتي دي ماري البحرية",
+                itName: "Pizza Frutti di Mare",
+                category: "pizza",
+                catLabel: "بيتزا على الحطب",
+                price: 95,
+                desc: "تشكيلة طازجة من القمرون، الكلمار وبلح البحر من سواحل طنجة مع الثوم والبقدونس وصلصة الطماطم الإيطالية."
+            },
+            {
+                id: 4,
+                name: "سباغيتي بولونيز على طريقة ماما",
+                itName: "Spaghetti alla Bolognese",
+                category: "pasta",
+                catLabel: "باستا وريزوتو",
+                price: 75,
+                desc: "معكرونة سباغيتي مطهوة ألدينتي مع صلصة اللحم المفروم المطهوة على نار هادئة بالأعشاب الإيطالية وجبن البارميزان."
+            },
+            {
+                id: 5,
+                name: "فيتوتشيني ألفريدو بالدجاج والفطر",
+                itName: "Fettuccine Alfredo e Funghi",
+                category: "pasta",
+                catLabel: "باستا وريزوتو",
+                price: 80,
+                desc: "شرائط الفيتوتشيني الطازجة بصلصة الكريمة والبارميزان الغنية مع شرائح صدر الدجاج المشوي والفطر الطازج."
+            },
+            {
+                id: 6,
+                name: "ريزوتو الفطر البري والزعفران",
+                itName: "Risotto ai Funghi e Zafferano",
+                category: "pasta",
+                catLabel: "باستا وريزوتو",
+                price: 90,
+                desc: "أرز أربوريو الإيطالي الكريمي المطهو بمرق الخضار، الفطر البري، الزعفران الفاخر وجبن البارميزان."
+            },
+            {
+                id: 7,
+                name: "بروشيتا الطماطم والريحان",
+                itName: "Bruschetta al Pomodoro",
+                category: "antipasti",
+                catLabel: "مقبلات إيطالية",
+                price: 42,
+                desc: "شرائح خبز تشاباتا محمصة ومفروكة بالثوم، مغطاة بطماطم كرزية متبلة بزيت الزيتون البكر والريحان الطازج."
+            },
+            {
+                id: 8,
+                name: "سلطة كابريزي بالموزاريلا الطازجة",
+                itName: "Insalata Caprese",
+                category: "antipasti",
+                catLabel: "مقبلات إيطالية",
+                price: 55,
+                desc: "شرائح جبن موزاريلا دي بوفالا الطازجة مع الطماطم الناضجة، الريحان، وزيت الزيتون مع رذاذ البلسميك."
+            },
+            {
+                id: 9,
+                name: "تيراميسو إيطاليا ديل ماما",
+                itName: "Tiramisù della Casa",
+                category: "dolci",
+                catLabel: "حلويات ومشروبات",
+                price: 45,
+                desc: "الحلوى الإيطالية الكلاسيكية بطبقات بسكويت السافوياردي المنقوع بالإسبريسو وكريمة الماسكاربوني الناعمة."
+            },
+            {
+                id: 10,
+                name: "بانا كوتا بالفواكه الحمراء",
+                itName: "Panna Cotta ai Frutti di Bosco",
+                category: "dolci",
+                catLabel: "حلويات ومشروبات",
+                price: 42,
+                desc: "كريمة الفانيليا الإيطالية المخملية المغطاة بصلصة التوت والفراولة الطازجة."
+            }
+        ];
+
+        let cart = [];
+
+        // عرض الإشعارات المؤقتة
+        function showToast(message) {
+            const toast = document.getElementById("toastNotification");
+            const text = document.getElementById("toastText");
+            text.textContent = message;
+            toast.classList.remove("hidden");
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 2800);
+        }
+
+        // عرض بطاقات القائمة
+        function renderMenu(filter = "all") {
+            const grid = document.getElementById("menuGrid");
+            const filtered = filter === "all" ? menuItems : menuItems.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="trattoria-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-tuscanRed/20 text-tuscanRed text-xs font-extrabold">
+                                ${item.catLabel}
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-warmGold/15 text-goldLight text-sm font-extrabold">
+                                ${item.price} درهم
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-cream mt-2">${item.name}</h3>
+                        <p class="text-xs font-playfair italic text-warmGold/80 mb-2.5">${item.itName}</p>
+                        <p class="text-sm text-cream/75 leading-relaxed">${item.desc}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-warmGold/15 flex items-center justify-between">
+                        <span class="text-xs text-cream/50">حلال 100% • طازج يوميًا</span>
+                        <button onclick="addToCart(${item.id})"
+                            class="px-4 py-2 rounded-xl bg-warmGold/15 border border-warmGold/45 text-goldLight hover:bg-warmGold hover:text-charcoal text-xs font-extrabold transition">
+                            + أضف للسلة
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // التصفية حسب الفئة
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("bg-warmGold", "text-charcoal", "font-extrabold");
+                    b.classList.add("bg-oliveDark", "text-cream", "border", "border-warmGold/25", "font-bold");
+                });
+                btn.classList.remove("bg-oliveDark", "text-cream", "border", "border-warmGold/25", "font-bold");
+                btn.classList.add("bg-warmGold", "text-charcoal", "font-extrabold");
+                renderMenu(btn.dataset.filter);
+            });
+        });        // إدارة السلة
+        window.addToCart = function(id) {
+            const item = menuItems.find(i => i.id === id);
+            if (!item) return;
+            cart.push(item);
+            updateCartUI();
+            showToast(`تمت إضافة "${item.name}" إلى سلة الاختيارات`);
+        };
+
+        window.removeFromCart = function(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            document.getElementById("cartCount").textContent = cart.length;
+            const container = document.getElementById("cartItemsContainer");
+            const totalBox = document.getElementById("cartTotalBox");
+            const totalAmount = document.getElementById("cartTotalAmount");
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-cream/60 text-sm py-8">سلة الاختيارات فارغة حاليًا. اختر أطباقك من القائمة!</p>`;
+                totalBox.classList.add("hidden");
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            totalBox.classList.remove("hidden");
+            totalAmount.textContent = `${total} درهم مغربي`;
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center justify-between gap-3 bg-charcoal/90 border border-warmGold/15 rounded-xl px-4 py-3">
+                    <div>
+                        <p class="text-sm font-bold text-cream">${item.name}</p>
+                        <p class="text-xs text-warmGold font-semibold">${item.price} درهم</p>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" class="text-xs text-tuscanRed hover:underline font-bold">
+                        حذف
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        // فتح وإغلاق نافذة السلة
+        const cartModal = document.getElementById("cartModal");
+        document.getElementById("openCartBtn").addEventListener("click", () => {
+            updateCartUI();
+            cartModal.classList.remove("hidden");
+            cartModal.classList.add("flex");
+        });
+
+        document.getElementById("closeCartBtn").addEventListener("click", () => {
+            cartModal.classList.add("hidden");
+            cartModal.classList.remove("flex");
+        });
+
+        cartModal.addEventListener("click", (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.add("hidden");
+                cartModal.classList.remove("flex");
+            }
+        });
+
+        document.getElementById("clearCartBtn").addEventListener("click", () => {
+            cart = [];
+            updateCartUI();
+            showToast("تم إفراغ سلة الاختيارات");
+        });
+
+        document.getElementById("sendCartWhatsappBtn").addEventListener("click", () => {
+            if (cart.length === 0) {
+                showToast("يرجى إضافة طبق واحد على الأقل قبل الإرسال");
+                return;
+            }
+            const itemsList = cart.map((item, i) => `${i + 1}. ${item.name} (${item.price} درهم)`).join("\n");
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const msg = `مرحبًا مطعم إيطاليا ديل ماما 🇮🇹\nأود الاستفسار / طلب الأطباق التالية:\n\n${itemsList}\n\nالمجموع التقديري: ${total} درهم`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+        });
+
+        // نموذج الحجز عبر واتساب
+        document.getElementById("bookingForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("guestName").value.trim();
+            const guests = document.getElementById("guestCount").value;
+            const date = document.getElementById("bookingDate").value;
+            const time = document.getElementById("bookingTime").value;
+            const notes = document.getElementById("bookingNotes").value.trim();
+
+            if (!name || !date) {
+                showToast("يرجى إدخال الاسم وتاريخ الزيارة");
+                return;
+            }
+
+            let message = `مرحبًا مطعم إيطاليا ديل ماما (Restaurant Italia del Mama) 🍝\nأرغب في حجز طاولة بالتفاصيل التالية:\n\n`;
+            message += `• الاسم: ${name}\n`;
+            message += `• عدد الأشخاص: ${guests}\n`;
+            message += `• التاريخ: ${date}\n`;
+            message += `• الوقت: ${time}\n`;
+            if (notes) message += `• ملاحظات: ${notes}\n`;
+            message += `\nبانتظار تأكيدكم، شكرًا لكم.`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+        });
+
+        // قائمة الهواتف
+        document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+            document.getElementById("mobileMenu").classList.toggle("hidden");
+        });
+
+        document.querySelectorAll("#mobileMenu a").forEach(link => {
+            link.addEventListener("click", () => {
+                document.getElementById("mobileMenu").classList.add("hidden");
+            });
+        });
+
+        // تهيئة التاريخ الافتراضي وعرض القائمة
+        window.addEventListener("DOMContentLoaded", () => {
+            const today = new Date().toISOString().split("T")[0];
+            const dateInput = document.getElementById("bookingDate");
+            dateInput.min = today;
+            dateInput.value = today;
+            renderMenu("all");
+        });
+    </script>
+</body>
+</html>```
